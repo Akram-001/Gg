@@ -1,0 +1,26 @@
+<%- include('../partials/page_top', { pageClass: 'theme-manga' }) %>
+<section class="section">
+	<div class="container">
+		<div class="filters">
+			<input type="text" placeholder="Search manga..." />
+			<select>
+				<option>All Categories</option>
+				<option>Action</option>
+				<option>Fantasy</option>
+				<option>Romance</option>
+			</select>
+		</div>
+		<div class="grid">
+			<% manga.forEach(m => { %>
+				<a class="grid-card" href="/manga/<%= m.id %>">
+					<div class="poster" style="background-image:url('<%= m.cover %>')"></div>
+					<div class="info">
+						<div class="title"><%= m.title %></div>
+						<div class="genres"><%= (m.categories || []).join(', ') %></div>
+					</div>
+				</a>
+			<% }) %>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

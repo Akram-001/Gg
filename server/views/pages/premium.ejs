@@ -1,0 +1,45 @@
+<%- include('../partials/page_top', { pageClass: 'theme-premium' }) %>
+<section class="section gradient">
+	<div class="container">
+		<h1>Go Premium</h1>
+		<p>Unlock ad-free viewing, early access, and more.</p>
+		<div class="plans">
+			<div class="plan-card">
+				<h3>Basic</h3>
+				<div class="price">$4.99/mo</div>
+				<ul>
+					<li>HD Streaming</li>
+					<li>Limited Ads</li>
+				</ul>
+				<button class="btn btn-primary" data-open-modal="#payModal">Subscribe</button>
+			</div>
+			<div class="plan-card featured">
+				<h3>Premium</h3>
+				<div class="price">$9.99/mo</div>
+				<ul>
+					<li>Ad-free</li>
+					<li>Early Access</li>
+					<li>Download Episodes</li>
+				</ul>
+				<button class="btn btn-primary" data-open-modal="#payModal">Subscribe</button>
+			</div>
+			<div class="plan-card">
+				<h3>VIP</h3>
+				<div class="price">$14.99/mo</div>
+				<ul>
+					<li>All Premium features</li>
+					<li>VIP Badge</li>
+				</ul>
+				<button class="btn btn-primary" data-open-modal="#payModal">Subscribe</button>
+			</div>
+		</div>
+	</div>
+	<div id="payModal" class="modal">
+		<div class="modal-content">
+			<h3>Payment</h3>
+			<p>This is a demo payment modal.</p>
+			<button class="btn btn-secondary" data-close-modal>Close</button>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

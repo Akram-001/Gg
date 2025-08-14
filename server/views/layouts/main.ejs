@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title><%= typeof branding !== 'undefined' ? branding.name + ' - ' : '' %><%= title %></title>
+	<link rel="stylesheet" href="/public/css/styles.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="<%= pageClass || '' %>">
+	<header class="topbar">
+		<div class="container topbar-inner">
+			<a class="logo" href="/">
+				<img src="<%= (branding && branding.logo) || '/public/img/logo.svg' %>" alt="logo" />
+				<span class="brand-name"><%= (branding && branding.name) || 'AniFlare' %></span>
+			</a>
+			<nav class="nav">
+				<a href="/">Home</a>
+				<a href="/browse">Browse</a>
+				<a href="/manga">Manga</a>
+				<a href="/news">News</a>
+				<a href="/premium" class="btn btn-primary small">Premium</a>
+			</nav>
+			<div class="actions">
+				<form class="search" action="/browse" method="get">
+					<input name="q" type="text" placeholder="Search anime..." />
+				</form>
+				<button class="icon-btn" title="Notifications" aria-label="Notifications">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C10.343 2 9 3.343 9 5V6.07C6.165 7.165 4 9.828 4 13V18L2 20V21H22V20L20 18V13C20 9.828 17.835 7.165 15 6.07V5C15 3.343 13.657 2 12 2Z" fill="#fff"/></svg>
+				</button>
+				<div class="profile-menu">
+					<button class="profile-btn">
+						<span class="avatar"><%= (currentUser && currentUser.username ? currentUser.username[0] : 'G') %></span>
+					</button>
+					<div class="profile-dropdown">
+						<% if (currentUser) { %>
+							<a href="/profile">Profile</a>
+							<a href="/settings">Settings</a>
+							<% if (currentUser.role === 'Admin') { %>
+								<a href="/admin">Admin Dashboard</a>
+							<% } %>
+							<form action="/logout" method="post">
+								<button type="submit" class="logout">Logout</button>
+							</form>
+						<% } else { %>
+							<a href="/login" class="btn btn-primary small">Login</a>
+						<% } %>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<%- body %>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer-inner">
+			<div class="footer-columns">
+				<div>
+					<h4>About</h4>
+					<a href="#">Company</a>
+					<a href="#">Careers</a>
+				</div>
+				<div>
+					<h4>Legal</h4>
+					<a href="#">Terms</a>
+					<a href="#">Privacy Policy</a>
+				</div>
+				<div>
+					<h4>Support</h4>
+					<a href="#">Contact</a>
+					<a href="#">Help Center</a>
+				</div>
+				<div>
+					<h4>Social</h4>
+					<div class="social">
+						<a href="#" aria-label="Twitter" class="icon-link">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.924c-.735.325-1.525.545-2.356.644a4.123 4.123 0 0 0 1.812-2.27 8.233 8.233 0 0 1-2.61.996A4.11 4.11 0 0 0 11.1 8.1a11.664 11.664 0 0 1-8.466-4.292 4.108 4.108 0 0 0 1.271 5.48 4.072 4.072 0 0 1-1.863-.515v.052a4.11 4.11 0 0 0 3.296 4.03 4.118 4.118 0 0 1-1.857.07 4.112 4.112 0 0 0 3.839 2.854A8.242 8.242 0 0 1 2 18.403 11.63 11.63 0 0 0 8.29 20c7.547 0 11.675-6.257 11.675-11.675 0-.177-.004-.354-.012-.53A8.34 8.34 0 0 0 22 5.924Z" fill="#fff"/></svg>
+						</a>
+						<a href="#" aria-label="YouTube" class="icon-link">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.8 8.001a3 3 0 0 0-2.113-2.124C18 5.5 12 5.5 12 5.5s-6 0-7.687.377A3 3 0 0 0 2.2 8C1.833 9.7 1.833 12 1.833 12s0 2.3.367 4a3 3 0 0 0 2.113 2.125C6 18.5 12 18.5 12 18.5s6 0 7.687-.377A3 3 0 0 0 21.8 16c.367-1.7.367-4 .367-4s0-2.3-.367-4ZM10.5 14.75v-5.5L15 12l-4.5 2.75Z" fill="#fff"/></svg>
+						</a>
+						<a href="#" aria-label="Instagram" class="icon-link">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7Zm6.5-.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z" fill="#fff"/></svg>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="copyright">© <%= new Date().getFullYear() %> <%= (branding && branding.name) || 'AniFlare' %>. All rights reserved.</div>
+		</div>
+	</footer>
+	<script src="/public/js/main.js"></script>
+</body>
+</html>

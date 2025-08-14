@@ -1,0 +1,11 @@
+Placeholders for sample images. You can add your own images:
+- anime1_banner.jpg
+- anime1_poster.jpg
+- anime2_banner.jpg
+- anime2_poster.jpg
+- ep1_thumb.jpg
+- ep2_thumb.jpg
+- manga1_cover.jpg
+- news1_thumb.jpg
+- anime_placeholder_banner.jpg
+- anime_placeholder_poster.jpg

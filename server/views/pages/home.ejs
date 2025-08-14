@@ -1,0 +1,42 @@
+<%- include('../partials/page_top', { pageClass: 'theme-home' }) %>
+<section class="hero">
+	<div class="container hero-inner">
+		<div class="hero-text">
+			<h1>Featured: Ninja Blaze</h1>
+			<p>A young ninja rises to protect his village from ancient forces.</p>
+			<div class="hero-actions">
+				<a href="/watch/a-1/episode/e-1" class="btn btn-primary">Watch Now</a>
+				<form action="/watchlist/add/a-1" method="post" class="inline">
+					<button class="btn btn-secondary" type="submit">Add to Watchlist</button>
+				</form>
+			</div>
+		</div>
+		<div class="hero-art" style="background-image:url('/public/img/sample/anime1_banner.jpg')"></div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container">
+		<h2>Continue Watching</h2>
+		<%- include('../partials/carousel', { items: lists.continueWatching }) %>
+	</div>
+</section>
+<section class="section alt">
+	<div class="container">
+		<h2>Popular This Season</h2>
+		<%- include('../partials/carousel', { items: lists.popularThisSeason }) %>
+	</div>
+</section>
+<section class="section">
+	<div class="container">
+		<h2>New Releases</h2>
+		<%- include('../partials/carousel', { items: lists.newReleases }) %>
+	</div>
+</section>
+<section class="section alt">
+	<div class="container">
+		<h2>Recommended For You</h2>
+		<%- include('../partials/carousel', { items: lists.recommended }) %>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

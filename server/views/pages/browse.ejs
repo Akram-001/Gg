@@ -1,0 +1,38 @@
+<%- include('../partials/page_top', { pageClass: 'theme-browse' }) %>
+<section class="section">
+	<div class="container">
+		<div class="filters">
+			<form method="get" action="/browse" class="filters-form">
+				<input type="text" name="q" placeholder="Search..." value="<%= (typeof q !== 'undefined' ? q : '') %>" />
+				<select name="genre">
+					<option value="">All Genres</option>
+					<option>Action</option>
+					<option>Adventure</option>
+					<option>Comedy</option>
+					<option>Drama</option>
+					<option>Fantasy</option>
+					<option>Mecha</option>
+					<option>Sci-Fi</option>
+				</select>
+				<button class="btn btn-primary" type="submit">Filter</button>
+			</form>
+		</div>
+		<div class="grid">
+			<% anime.forEach(a => { %>
+				<a class="grid-card" href="/anime/<%= a.id %>">
+					<div class="poster" style="background-image:url('<%= a.poster %>')"></div>
+					<div class="info">
+						<div class="title"><%= a.title %></div>
+						<div class="genres"><%= a.genres.join(', ') %></div>
+					</div>
+				</a>
+			<% }) %>
+		</div>
+		<div class="pagination">
+			<a class="page active" href="#">1</a>
+			<a class="page" href="#">2</a>
+			<a class="page" href="#">3</a>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

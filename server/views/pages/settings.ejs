@@ -1,0 +1,48 @@
+<%- include('../partials/page_top', { pageClass: 'theme-settings' }) %>
+<section class="section">
+	<div class="container settings">
+		<h1>Settings</h1>
+		<div class="settings-grid">
+			<div class="settings-card">
+				<h3>Account</h3>
+				<label>Email</label>
+				<input type="email" value="<%= currentUser.email %>" disabled />
+			</div>
+			<div class="settings-card">
+				<h3>Notifications</h3>
+				<label class="switch">
+					<input type="checkbox" checked />
+					<span class="slider"></span>
+				</label>
+			</div>
+			<div class="settings-card">
+				<h3>Playback</h3>
+				<select>
+					<option>Auto</option>
+					<option>1080p</option>
+					<option>720p</option>
+				</select>
+			</div>
+			<div class="settings-card">
+				<h3>Privacy & Security</h3>
+				<button class="btn btn-secondary">Clear History</button>
+			</div>
+			<div class="settings-card">
+				<h3>Subscription</h3>
+				<a href="/premium" class="btn btn-primary">Manage Plan</a>
+			</div>
+			<div class="settings-card">
+				<h3>Language</h3>
+				<select>
+					<option>English</option>
+					<option>Français</option>
+					<option>日本語</option>
+				</select>
+			</div>
+		</div>
+		<div class="save-bar">
+			<button class="btn btn-primary">Save Changes</button>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

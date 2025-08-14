@@ -1,0 +1,75 @@
+<%- include('../../partials/page_top', { pageClass: 'theme-admin' }) %>
+<section class="section admin">
+	<div class="container">
+		<h1>Admin Dashboard</h1>
+		<div class="admin-grid">
+			<div class="admin-card">
+				<h3>App Branding</h3>
+				<form action="/admin/branding" method="post">
+					<label>Name</label>
+					<input name="name" type="text" value="<%= branding.name %>" />
+					<label>Logo URL</label>
+					<input name="logo" type="text" value="<%= branding.logo %>" />
+					<button class="btn btn-primary" type="submit">Save</button>
+				</form>
+			</div>
+			<div class="admin-card">
+				<h3>Anime Management</h3>
+				<form action="/admin/anime" method="post" class="mb">
+					<input name="title" placeholder="Title" required />
+					<input name="genres" placeholder="Genres (comma separated)" />
+					<textarea name="description" placeholder="Description"></textarea>
+					<button class="btn btn-primary" type="submit">Add Anime</button>
+				</form>
+				<div class="list">
+					<% anime.forEach(a => { %>
+						<form class="list-item" action="/admin/anime/<%= a.id %>" method="post">
+							<input name="title" value="<%= a.title %>" />
+							<input name="genres" value="<%= a.genres.join(', ') %>" />
+							<textarea name="description"><%= a.description %></textarea>
+							<div class="actions">
+								<button class="btn btn-secondary" type="submit">Save</button>
+							</div>
+						</form>
+						<form class="inline" action="/admin/anime/<%= a.id %>/delete" method="post">
+							<button class="btn danger" type="submit">Delete</button>
+						</form>
+					<% }) %>
+				</div>
+			</div>
+			<div class="admin-card">
+				<h3>User Management</h3>
+				<div class="list">
+					<% users.forEach(u => { %>
+						<div class="list-item">
+							<div>
+								<div class="title"><%= u.username || u.email %></div>
+								<div class="muted"><%= u.email %></div>
+							</div>
+							<form action="/admin/users/<%= u.id %>/role" method="post" class="inline">
+								<select name="role" value="<%= u.role %>">
+									<option<%= u.role==='Visitor'?' selected':'' %>>Visitor</option>
+									<option<%= u.role==='Member'?' selected':'' %>>Member</option>
+									<option<%= u.role==='VIP'?' selected':'' %>>VIP</option>
+									<option<%= u.role==='Moderator'?' selected':'' %>>Moderator</option>
+									<option<%= u.role==='Vice Admin'?' selected':'' %>>Vice Admin</option>
+									<option<%= u.role==='Admin'?' selected':'' %>>Admin</option>
+								</select>
+								<button class="btn btn-secondary small" type="submit">Update</button>
+							</form>
+							<form action="/admin/users/<%= u.id %>/delete" method="post" class="inline">
+								<button class="btn danger small" type="submit">Delete</button>
+							</form>
+						</div>
+					<% }) %>
+				</div>
+			</div>
+			<div class="admin-card">
+				<h3>Comments Management</h3>
+				<p>Delete inappropriate comments from anime pages.</p>
+				<div class="muted">Go to an anime detail page to view comments contextually.</div>
+			</div>
+		</div>
+	</div>
+</section>
+<%- include('../../partials/page_bottom') %>

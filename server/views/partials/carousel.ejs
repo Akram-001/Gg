@@ -1,0 +1,15 @@
+<div class="carousel">
+	<button class="carousel-btn left" aria-label="Scroll left">‹</button>
+	<div class="carousel-track">
+		<% (items || []).forEach(item => { %>
+			<a class="card" href="/anime/<%= item.id %>">
+				<div class="poster" style="background-image:url('<%= item.poster %>')"></div>
+				<div class="card-meta">
+					<div class="title"><%= item.title %></div>
+					<div class="genres"><%= (item.genres || []).join(', ') %></div>
+				</div>
+			</a>
+		<% }) %>
+	</div>
+	<button class="carousel-btn right" aria-label="Scroll right">›</button>
+</div>

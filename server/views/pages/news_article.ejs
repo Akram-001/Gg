@@ -1,0 +1,22 @@
+<%- include('../partials/page_top', { pageClass: 'theme-news' }) %>
+<section class="section">
+	<div class="container two-col">
+		<article>
+			<h1><%= article.title %></h1>
+			<div class="article-hero" style="background-image:url('<%= article.thumbnail %>')"></div>
+			<p><%= article.content %></p>
+		</article>
+		<aside class="sidebar">
+			<h3>Related</h3>
+			<div class="sidebar-grid">
+				<% related.forEach(r => { %>
+					<a class="rec-card" href="/news/<%= r.id %>">
+						<div class="poster" style="background-image:url('<%= r.thumbnail %>')"></div>
+						<div class="title"><%= r.title %></div>
+					</a>
+				<% }) %>
+			</div>
+		</aside>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

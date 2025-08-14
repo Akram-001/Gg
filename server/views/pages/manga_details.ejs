@@ -1,0 +1,19 @@
+<%- include('../partials/page_top', { pageClass: 'theme-manga' }) %>
+<section class="section">
+	<div class="container two-col">
+		<div>
+			<h1><%= manga.title %></h1>
+			<div class="tags">
+				<% (manga.categories || []).forEach(c => { %><span class="tag"><%= c %></span><% }) %>
+			</div>
+			<p>Read chapters below.</p>
+			<ul class="chapter-list">
+				<% (manga.chapters || []).forEach(ch => { %>
+					<li class="chapter">Chapter <%= ch.id %>: <%= ch.title %></li>
+				<% }) %>
+			</ul>
+		</div>
+		<div class="poster-large" style="background-image:url('<%= manga.cover %>')"></div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>
