@@ -11,16 +11,20 @@ def home():
 def split_video():
     url = request.json["url"]
 
-    # 1. تحميل الفيديو
-    os.system(f"yt-dlp {url} -o video.mp4")
+    # اسم ثابت للفيديو
+    input_file = "video.mp4"
 
-    # 2. استخراج الصوت
-    os.system("ffmpeg -i video.mp4 audio.wav -y")
+    # تحميل الفيديو بشكل صحيح
+    os.system(f'yt-dlp -f "bestvideo+bestaudio" --merge-output-format mp4 -o "{input_file}" "{url}"')
 
-    # 3. تقسيم الفيديو إلى مقاطع 90 ثانية
-    os.system("ffmpeg -i video.mp4 -c copy -map 0 -segment_time 90 -f segment out_%03d.mp4")
+    # تأكد الملف موجود
+    if not os.path.exists(input_file):
+        return jsonify({"status": "error", "message": "download failed"})
+
+    # تقسيم الفيديو
+    os.system(f'ffmpeg -i {input_file} -c copy -map 0 -f segment -segment_time 90 out_%03d.mp4')
 
     return jsonify({"status": "done"})
 
 if __name__ == "__main__":
-    app.run()
+    app.run(host="0.0.0.0", port=10000)
