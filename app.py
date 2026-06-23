@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 import uuid
 import os
 
-from queue import queue
+from queue import Queue
 from worker import process_video
 
 app = Flask(__name__)
