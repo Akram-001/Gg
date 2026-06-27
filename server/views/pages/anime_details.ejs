@@ -1,0 +1,70 @@
+<%- include('../partials/page_top', { pageClass: 'theme-anime-details' }) %>
+<section class="banner" style="background-image:url('<%= anime.banner %>')">
+	<div class="overlay">
+		<div class="container">
+			<h1><%= anime.title %></h1>
+			<div class="meta">
+				<div class="rating">⭐ <%= anime.rating %></div>
+				<div class="tags">
+					<% anime.genres.forEach(g => { %><span class="tag"><%= g %></span><% }) %>
+				</div>
+			</div>
+			<p class="synopsis"><%= anime.description %></p>
+			<a href="/watch/<%= anime.id %>/episode/<%= anime.episodes[0].id %>" class="btn btn-primary">Play Episode</a>
+		</div>
+	</div>
+</section>
+
+<section class="section dark">
+	<div class="container two-col">
+		<div class="episodes">
+			<h2>Episodes</h2>
+			<div class="episode-list">
+				<% anime.episodes.forEach(ep => { %>
+					<a class="episode-card" href="/watch/<%= anime.id %>/episode/<%= ep.id %>">
+						<div class="thumb" style="background-image:url('<%= ep.thumbnail %>')"></div>
+						<div class="details">
+							<div class="title"><%= ep.title %></div>
+							<div class="duration"><%= ep.duration %></div>
+						</div>
+					</a>
+				<% }) %>
+			</div>
+
+			<div id="comments" class="comments">
+				<h3>Comments</h3>
+				<% if (currentUser && (currentUser.role !== 'Visitor')) { %>
+					<form action="/anime/<%= anime.id %>/comments" method="post" class="comment-form">
+						<textarea name="text" placeholder="Share your thoughts..." required></textarea>
+						<button class="btn btn-primary" type="submit">Post</button>
+					</form>
+				<% } else { %>
+					<p><a href="/login?next=/anime/<%= anime.id %>#comments">Login</a> to comment.</p>
+				<% } %>
+				<div class="comment-list">
+					<% comments.forEach(c => { %>
+						<div class="comment">
+							<div class="avatar"><%= c.username[0] %></div>
+							<div class="bubble">
+								<div class="author"><%= c.username %></div>
+								<div class="text"><%= c.text %></div>
+							</div>
+						</div>
+					<% }) %>
+				</div>
+			</div>
+		</div>
+		<aside class="sidebar">
+			<h3>Recommended</h3>
+			<div class="sidebar-grid">
+				<% recommended.forEach(r => { %>
+					<a class="rec-card" href="/anime/<%= r.id %>">
+						<div class="poster" style="background-image:url('<%= r.poster %>')"></div>
+						<div class="title"><%= r.title %></div>
+					</a>
+				<% }) %>
+			</div>
+		</aside>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

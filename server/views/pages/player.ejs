@@ -1,0 +1,24 @@
+<%- include('../partials/page_top', { pageClass: 'theme-player' }) %>
+<section class="player-section">
+	<div class="container">
+		<div class="video-wrapper">
+			<video id="videoPlayer" controls preload="metadata">
+				<source src="<%= episode.videoUrl %>" type="video/mp4" />
+				Your browser does not support the video tag.
+			</video>
+		</div>
+		<div class="episode-selector">
+			<h3>Episodes</h3>
+			<div class="carousel small">
+				<button class="carousel-btn left" aria-label="Scroll left">‹</button>
+				<div class="carousel-track">
+					<% anime.episodes.forEach(ep => { %>
+						<a class="episode-chip <%= ep.id === episode.id ? 'active' : '' %>" href="/watch/<%= anime.id %>/episode/<%= ep.id %>"><%= ep.title %></a>
+					<% }) %>
+				</div>
+				<button class="carousel-btn right" aria-label="Scroll right">›</button>
+			</div>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

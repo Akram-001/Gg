@@ -1,0 +1,19 @@
+<%- include('../partials/page_top', { pageClass: 'theme-login' }) %>
+<section class="section auth">
+	<div class="container auth-container">
+		<form action="/login" method="post" class="auth-card">
+			<h1>Sign in</h1>
+			<% if (typeof error !== 'undefined' && error) { %>
+				<div class="error"><%= error %></div>
+			<% } %>
+			<label>Email</label>
+			<input name="email" type="email" placeholder="you@example.com" required />
+			<label>Password</label>
+			<input name="password" type="password" placeholder="••••••••" required />
+			<input type="hidden" name="next" value="<%= next || '/' %>" />
+			<button class="btn btn-primary" type="submit">Login</button>
+			<div class="hint">Admin test: <code>akramgourri2007@gmail.com</code> / <code>akram 123</code></div>
+		</form>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

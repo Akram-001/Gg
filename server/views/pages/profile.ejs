@@ -1,0 +1,33 @@
+<%- include('../partials/page_top', { pageClass: 'theme-profile' }) %>
+<section class="section">
+	<div class="container">
+		<div class="profile-header">
+			<div class="avatar xl"><%= currentUser.username ? currentUser.username[0] : currentUser.email[0] %></div>
+			<div>
+				<h1><%= currentUser.username || currentUser.email %></h1>
+				<p><%= currentUser.email %></p>
+			</div>
+		</div>
+		<div class="profile-links">
+			<a class="btn btn-secondary" href="/settings">Settings</a>
+		</div>
+		<h2>My List</h2>
+		<div class="grid">
+			<% (watchlist.items || []).forEach(id => { %>
+				<% const item = allAnime.find(a => a.id === id); %>
+				<% if (item) { %>
+					<div class="grid-card">
+						<div class="poster" style="background-image:url('<%= item.poster %>')"></div>
+						<div class="info">
+							<div class="title"><%= item.title %></div>
+							<form action="/watchlist/remove/<%= item.id %>" method="post">
+								<button class="btn btn-secondary small" type="submit">Remove</button>
+							</form>
+						</div>
+					</div>
+				<% } %>
+			<% }) %>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

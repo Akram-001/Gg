@@ -1,0 +1,17 @@
+<%- include('../partials/page_top', { pageClass: 'theme-news' }) %>
+<section class="section">
+	<div class="container">
+		<div class="news-list">
+			<% news.forEach(n => { %>
+				<a class="news-card" href="/news/<%= n.id %>">
+					<div class="thumb" style="background-image:url('<%= n.thumbnail %>')"></div>
+					<div class="content">
+						<h3><%= n.title %></h3>
+						<p><%= n.content %></p>
+					</div>
+				</a>
+			<% }) %>
+		</div>
+	</div>
+</section>
+<%- include('../partials/page_bottom') %>

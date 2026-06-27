@@ -1,0 +1,84 @@
+{
+  "branding": { "name": "AniFlare", "logo": "/public/img/logo.svg" },
+  "users": [
+    {
+      "id": "u-demo-member",
+      "email": "member@example.com",
+      "password": "password",
+      "username": "demo_member",
+      "role": "Member",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "u-demo-vip",
+      "email": "vip@example.com",
+      "password": "password",
+      "username": "demo_vip",
+      "role": "VIP",
+      "createdAt": 1700000000001
+    }
+  ],
+  "anime": [
+    {
+      "id": "a-1",
+      "title": "Ninja Blaze",
+      "description": "A young ninja rises to protect his village from ancient forces.",
+      "genres": ["Action", "Adventure"],
+      "rating": 4.6,
+      "banner": "/public/img/sample/anime1_banner.jpg",
+      "poster": "/public/img/sample/anime1_poster.jpg",
+      "createdAt": 1700000000100,
+      "episodes": [
+        { "id": "e-1", "title": "Awakening", "thumbnail": "/public/img/sample/ep1_thumb.jpg", "duration": "24:12", "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" },
+        { "id": "e-2", "title": "Trial by Fire", "thumbnail": "/public/img/sample/ep2_thumb.jpg", "duration": "23:48", "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" }
+      ]
+    },
+    {
+      "id": "a-2",
+      "title": "Mecha Horizon",
+      "description": "Pilots unite to defend Earth against a mechanized invasion.",
+      "genres": ["Sci-Fi", "Mecha"],
+      "rating": 4.2,
+      "banner": "/public/img/sample/anime2_banner.jpg",
+      "poster": "/public/img/sample/anime2_poster.jpg",
+      "createdAt": 1700000000200,
+      "episodes": [
+        { "id": "e-1", "title": "First Sortie", "thumbnail": "/public/img/sample/ep1_thumb.jpg", "duration": "22:05", "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" }
+      ]
+    }
+  ],
+  "manga": [
+    {
+      "id": "m-1",
+      "title": "Shadow Garden",
+      "cover": "/public/img/sample/manga1_cover.jpg",
+      "categories": ["Fantasy", "Action"],
+      "chapters": [
+        { "id": "c-1", "title": "Roots of Power" },
+        { "id": "c-2", "title": "Garden of Shadows" }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "n-1",
+      "title": "New Season Lineup Announced",
+      "thumbnail": "/public/img/sample/news1_thumb.jpg",
+      "content": "Our biggest lineup yet! Fresh adventures await.",
+      "createdAt": 1700000000300
+    }
+  ],
+  "comments": [
+    {
+      "id": "cmt-1",
+      "animeId": "a-1",
+      "userId": "u-demo-member",
+      "username": "demo_member",
+      "text": "Loved the first episode!",
+      "createdAt": 1700000000400
+    }
+  ],
+  "watchlists": [
+    { "userId": "u-demo-member", "items": ["a-1"] }
+  ]
+}

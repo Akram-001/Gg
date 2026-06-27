@@ -1,0 +1,29 @@
+{
+  "name": "anime-streaming-app",
+  "version": "1.0.0",
+  "description": "Crunchyroll-inspired anime streaming web application with admin and role system",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "anime",
+    "streaming",
+    "express",
+    "ejs",
+    "roles",
+    "admin"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "ejs-mate": "^4.0.0",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "method-override": "^3.0.0",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.1"
+  }
+}
